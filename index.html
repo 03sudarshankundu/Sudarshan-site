@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Sudarshan Kundu — Portfolio</title>
+  <meta name="description" content="Responsive portfolio of Sudarshan Kundu — 1st year CSE student at Haldia Institute of Technology." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#031421; --card:#07121a; --muted:#9bb0d0; --accent:#7c5cff; --glass:rgba(255,255,255,0.03); --radius:14px;
+      --container-padding:clamp(12px, 3vw, 28px);
+      color-scheme: dark;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{font-family:Inter,system-ui,Segoe UI,Roboto,Arial;margin:0;background:linear-gradient(180deg,#020815 0%,#041427 70%);color:#e6eef8;-webkit-font-smoothing:antialiased}
+
+    .wrap{max-width:1100px;margin:0 auto;padding:var(--container-padding)}
+
+    /* NAV / HEADER */
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#4fb6ff);display:grid;place-items:center;font-weight:800}
+    nav{display:flex;gap:10px;align-items:center}
+    nav a{color:var(--muted);text-decoration:none;padding:8px 10px;border-radius:10px;font-weight:600}
+    nav a:hover{color:white;background:var(--glass)}
+
+    /* hamburger */
+    .hamburger{display:none;width:44px;height:44px;border-radius:10px;background:transparent;border:1px solid rgba(255,255,255,0.03);display:grid;place-items:center;cursor:pointer}
+    .hamburger span{display:block;width:18px;height:2px;background:var(--muted);position:relative}
+    .mobile-nav{display:none;position:absolute;top:72px;right:var(--container-padding);background:var(--card);border-radius:12px;padding:12px;box-shadow:0 10px 30px rgba(2,6,23,0.6)}
+    .mobile-nav a{display:block;padding:10px;border-radius:8px;color:var(--muted)}
+
+    /* HERO */
+    .hero{display:grid;grid-template-columns:1fr 360px;gap:22px;align-items:start;margin-top:18px}
+    .card{background:linear-gradient(180deg,rgba(0,0,0,0.18),rgba(0,0,0,0.06));padding:20px;border-radius:var(--radius);box-shadow:0 8px 30px rgba(2,6,23,0.6)}
+    h1{margin:0;font-size:clamp(24px,3vw,34px)}
+    .name-highlight{background:linear-gradient(90deg,var(--accent),#4fb6ff);-webkit-background-clip:text;color:transparent;position:relative}
+    /* soft glow animation */
+    .glow{
+      animation:glow 2.8s ease-in-out infinite;
+    }
+    @keyframes glow{0%{filter:drop-shadow(0 0 0 rgba(124,92,255,0.0))}50%{filter:drop-shadow(0 6px 18px rgba(124,92,255,0.18))}100%{filter:drop-shadow(0 0 0 rgba(124,92,255,0.0))}}
+
+    p.lead{color:var(--muted);margin-top:10px;line-height:1.5;font-size:clamp(14px,1.6vw,16px)}
+    .cta{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap}
+    .btn{background:linear-gradient(90deg,var(--accent),#4fb6ff);padding:12px 16px;border-radius:12px;border:none;color:#001022;cursor:pointer;font-weight:700;min-width:120px;box-shadow:0 6px 18px rgba(124,92,255,0.12)}
+    .btn.glow{animation:buttonGlow 3s ease-in-out infinite}
+    @keyframes buttonGlow{0%{transform:translateY(0)}50%{transform:translateY(-2px)}100%{transform:translateY(0)}}
+    .ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+
+    /* PROFILE / AVATAR */
+    .profile{background:var(--card);padding:14px;border-radius:12px}
+    .avatar{width:100%;height:320px;border-radius:10px;background:linear-gradient(180deg,#061827,#072a3f);display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:700;overflow:hidden}
+    .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+    .meta{display:flex;flex-direction:row;justify-content:space-between;margin-top:12px;color:var(--muted);font-size:14px}
+
+    /* SECTIONS */
+    section{margin-top:20px}
+    .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .skill-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+    .skill{background:transparent;border:1px solid rgba(255,255,255,0.03);padding:8px 10px;border-radius:999px;font-size:13px;color:var(--muted)}
+
+    /* Coming Soon */
+    .coming{display:flex;align-items:center;gap:12px;padding:18px;border-radius:12px;background:linear-gradient(90deg,rgba(124,92,255,0.06),rgba(79,182,255,0.02));}
+    .pill{padding:8px 12px;border-radius:999px;background:rgba(255,255,255,0.03);font-weight:700}
+
+    /* Timeline */
+    .timeline{position:relative;padding-left:18px}
+    .timeline::before{content:'';position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--accent),#4fb6ff);opacity:0.18}
+    .milestone{position:relative;padding:12px 12px 12px 22px;margin-bottom:8px;border-radius:10px;background:linear-gradient(180deg,rgba(0,0,0,0.12),transparent)}
+    .milestone::before{content:'';position:absolute;left:-8px;top:18px;width:14px;height:14px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px rgba(124,92,255,0.12)}
+    .milestone small{color:var(--muted);display:block;margin-bottom:6px}
+
+    /* Education — polished */
+    .edu-list{display:flex;flex-direction:column;gap:10px}
+    .edu{padding:12px;border-radius:10px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent)}
+    .edu h4{margin:0}
+    .edu .meta{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin-top:6px}
+    .edu ul{color:var(--muted);margin-top:8px;padding-left:18px}
+
+    /* contact grid */
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+    input,textarea{width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:inherit}
+
+    footer{margin-top:28px;color:var(--muted);font-size:13px;text-align:center}
+
+    /* Responsive adjustments */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr 300px}
+      .two{grid-template-columns:1fr}
+    }
+    @media (max-width:720px){
+      header{position:relative}
+      nav{display:none}
+      .hamburger{display:grid}
+      .hero{grid-template-columns:1fr}
+      .avatar{height:260px}
+      .projects-grid{grid-template-columns:1fr}
+      .two{grid-template-columns:1fr}
+      .contact-grid{grid-template-columns:1fr}
+      .cta{flex-direction:column}
+      .btn{width:100%;min-width:0}
+      .mobile-nav{display:none}
+    }
+
+    /* Accessibility focus */
+    a:focus, button:focus, .hamburger:focus{outline:2px solid rgba(124,92,255,0.28);outline-offset:2px}
+  
+
+    /* Social icons, hover effects, and floating bar */
+    .social-footer{display:flex;justify-content:center;gap:14px;margin-top:14px}
+    .social-icon{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:10px;background:transparent;border:1px solid rgba(255,255,255,0.03);text-decoration:none;color:var(--muted);font-weight:700}
+    .social-icon:hover{color:white;transform:translateY(-4px);box-shadow:0 10px 24px rgba(124,92,255,0.12);border-color:rgba(124,92,255,0.14)}
+    .social-icon svg{width:18px;height:18px;display:block}
+
+    .floating-social{position:fixed;right:14px;top:40%;display:flex;flex-direction:column;gap:10px;z-index:60}
+    .floating-social a{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:10px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);border:1px solid rgba(255,255,255,0.03);text-decoration:none;color:var(--muted)}
+    .floating-social a:hover{transform:translateX( -6px );color:white;box-shadow:0 12px 30px rgba(124,92,255,0.12)}
+
+    /* small animation for links */
+    a.social-animated{transition:all 220ms ease}
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">SK</div>
+        <div>
+          <div style="font-weight:800">Sudarshan Kundu</div>
+          <div style="font-size:12px;color:var(--muted)">1st Year B.Tech, CSE — Haldia Institute of Technology</div>
+        </div>
+      </div>
+
+      <nav aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <button class="hamburger" aria-expanded="false" aria-label="Open menu" id="hambBtn">
+        <span aria-hidden="true"></span>
+      </button>
+
+      <div class="mobile-nav" id="mobileNav" aria-hidden="true">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </header>
+
+    <main>
+      <div class="hero">
+        <div class="card">
+          <h1 class="glow">Hi, I'm <span class="name-highlight">Sudarshan</span></h1>
+          <p class="lead">A 20-year-old technologist and creator from Santipur (near Kamarpukur), Hooghly — currently pursuing B.Tech in Computer Science & Engineering at Haldia Institute of Technology. I combine logical problem-solving with visual design to build elegant and useful projects.</p>
+
+          <div class="two" style="margin-top:14px">
+            <div class="card">
+              <strong>What I do</strong>
+              <div style="color:var(--muted);margin-top:8px">Programming (C, Python) · Web fundamentals (HTML) · Digital Marketing · Content Writing · Basic ML & Data Science</div>
+            </div>
+            <div class="card">
+              <strong>Interests</strong>
+              <div style="color:var(--muted);margin-top:8px">Aerospace · Data Science · Software Engineering · UI/UX design · Sketching</div>
+            </div>
+          </div>
+
+          <div class="cta">
+            <button class="btn glow" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Contact me</button>
+            <a class="btn ghost" href="#education">See education</a>
+          </div>
+
+          <div style="margin-top:14px" class="coming">
+            <div class="pill">Coming Soon</div>
+            <div style="color:var(--muted)">I’m building a portfolio of sketches, UI concepts, and practical mini-projects — will update here soon.</div>
+          </div>
+        </div>
+
+        <aside class="profile">
+          <div class="avatar" id="avatar">
+            <img src="your-photo.jpg" alt="Sudarshan Kundu photo" onerror="this.style.display='none';this.parentElement.textContent='Add your photo here — replace this block with an image file'">
+          </div>
+          <div class="meta">
+            <div>📍 Santipur, Hooghly</div>
+            <div>✉️ <a href="mailto:iam03sudarshan@gmail.com" style="color:var(--muted);text-decoration:none">iam03sudarshan@gmail.com</a></div>
+          </div>
+          <div style="margin-top:8px;color:var(--muted);font-size:14px">Instagram: <a href="https://www.instagram.com/03_sudarshan/?hl=en" target="_blank" style="color:var(--muted);text-decoration:none">@03_sudarshan</a><br>LinkedIn: <a href="https://www.linkedin.com/in/sudarshan-kundu-3948a6385" target="_blank" style="color:var(--muted);text-decoration:none">linkedin.com/in/sudarshan-kundu</a></div>
+        </aside>
+      </div>
+
+      <section id="about">
+        <h3>About</h3>
+        <div class="card">
+          <p style="margin-top:6px;color:var(--muted)">I grew up in the culturally rich village of Santipur near Kamarpukur (The Birth place of Sree Ramakrishna Dev) — a place that taught me the value of community and quiet creativity. My journey into computing is guided by curiosity: building solutions and telling stories through code and sketches.</p>
+
+          <div style="margin-top:12px" class="two">
+            <div>
+              <strong>Unique strengths</strong>
+              <ul style="color:var(--muted);margin-top:8px">
+                <li>Analytical problem-solving using C & Python</li>
+                <li>Visual design skills from sketching — help create intuitive UIs</li>
+                <li>Digital marketing & content writing — I can present and promote projects</li>
+                <li>Leadership & team collaboration</li>
+              </ul>
+            </div>
+            <div>
+              <strong>Hobbies</strong>
+              <div style="color:var(--muted);margin-top:8px">Sketching · Travelling · Online gaming (strategy & teamwork)</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="education">
+        <h3>Education</h3>
+        <div class="card edu-list">
+          <div class="edu">
+            <h4>Haldia Institute of Technology — B.Tech (Computer Science & Engineering)</h4>
+            <div class="meta"><span>2025 — Present</span><span>Location: Haldia, West Bengal</span></div>
+            <ul>
+              <li>Coursework: Data Structures, Discrete Mathematics, Digital Logic</li>
+              <li>Active member of college tech clubs and workshops</li>
+              <li>Learning practical programming with C, Python & basic ML</li>
+            </ul>
+          </div>
+
+          <div class="edu">
+            <h4>Badanganj High School , Badanganj , Hooghly — Higher Secondary (HS)</h4>
+            <div class="meta"><span>WBCHSE</span><span>Percentage: 87%</span></div>
+            <ul>
+              <li>Science stream with strong performance in core subjects</li>
+              <li>Participated in sketching competitions and academic activities</li>
+            </ul>
+          </div>
+
+          <div class="edu">
+            <h4>Shyambazar Gopal Chandra Sen High School , Shyambazar , Hooghly — Secondary (10th)</h4>
+            <div class="meta"><span>WBBSE</span><span>Percentage: 96%</span></div>
+            <ul>
+              <li>Maintained excellent academic performance throughout the year</li>
+              <li>Strong foundational skills in mathematics and science</li>
+            </ul>
+          </div>
+
+          <div class="edu">
+            <h4>Sundarpur Rabindra Sishu Vikash Kendra — Primary Education</h4>
+            <div class="meta"><span>Foundational years</span><span>Location: Sundarpur , Hooghly</span></div>
+            <ul>
+              <li>Developed early interest in arts and creativity</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="skills">
+        <h3>Skills & Tools</h3>
+        <div class="card" style="margin-top:8px">
+          <div class="skill-list">
+            <div class="skill">C</div>
+            <div class="skill">Python</div>
+            <div class="skill">HTML</div>
+            <div class="skill">Data Science</div>
+            <div class="skill">Digital Marketing</div>
+            <div class="skill">Content Writing</div>
+            <div class="skill">Git & GitHub</div>
+            <div class="skill">Sketching</div>
+          </div>
+        </div>
+
+        <div style="margin-top:12px">
+          <h4>My Journey — Timeline</h4>
+          <div class="timeline">
+            <div class="milestone">
+              <small>2025 — Present</small>
+              <strong>Started B.Tech at Haldia Institute of Technology</strong>
+              <div style="color:var(--muted);margin-top:6px">Exploring core CS concepts, club activities, and practical projects.</div>
+            </div>
+
+            <div class="milestone">
+              <small>2023 — 2025</small>
+              <strong>Senior Secondary (HS) — Badanganj High School</strong>
+              <div style="color:var(--muted);margin-top:6px">Focused on science subjects and prepared for engineering entrances.</div>
+            </div>
+
+            <div class="milestone">
+              <small>Early years</small>
+              <strong>Grew up in Santipur near Kamarpukur</strong>
+              <div style="color:var(--muted);margin-top:6px">Cultivated sketching and community values that shape my creative approach.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Socials Section -->
+      <section id="socials">
+        <h3>Socials</h3>
+        <div class="card" style="display:flex;flex-direction:column;gap:10px;font-size:15px;color:var(--muted)">
+          <a href="https://www.instagram.com/03_sudarshan/?hl=en" target="_blank" style="text-decoration:none;color:var(--muted)">📸 Instagram — @03_sudarshan</a>
+          <a href="https://www.linkedin.com/in/sudarshan-kundu-3948a6385" target="_blank" style="text-decoration:none;color:var(--muted)">💼 LinkedIn — linkedin.com/in/sudarshan-kundu</a>
+          <a href="mailto:iam03sudarshan@gmail.com" style="text-decoration:none;color:var(--muted)">✉️ Email — iam03sudarshan@gmail.com</a>
+        </div>
+      </section>
+
+      <section id="contact">
+        <h3>Contact</h3>
+        <div class="card">
+          <form action="https://formsubmit.co/iam03sudarshan@gmail.com" method="POST">
+              <!-- Using FormSubmit (https://formsubmit.co) to forward form submissions to your Gmail -->
+              <!-- NOTE: First time you receive a message, open the confirmation email sent to your inbox and click the verification link to activate forwarding -->
+              <input type="hidden" name="_subject" value="New message from your portfolio site">
+              <input type="hidden" name="_next" value="https://03sudarshankundu.github.io/SUDARSHAN-site/?thanks=true">
+              <input type="hidden" name="_captcha" value="false">
+            <div class="contact-grid">
+              <div>
+                <label for="name">Name</label>
+                <input id="name" placeholder="Your name" required>
+              </div>
+              <div>
+                <label for="email">Email</label>
+                <input id="email" type="email" placeholder="you@example.com" required>
+              </div>
+            </div>
+            <div style="margin-top:10px">
+              <label for="message">Message</label>
+              <textarea id="message" placeholder="Quick message"></textarea>
+            </div>
+            <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
+              <button class="btn" type="submit">Send</button>
+              <a class="btn ghost" href="mailto:iam03sudarshan@gmail.com">Email me</a>
+              <a class="btn ghost" href="https://www.instagram.com/03_sudarshan/?hl=en" target="_blank">Instagram</a>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <footer>
+        <div class="social-footer" aria-label="Social links">
+          <a class="social-icon social-animated" href="https://www.instagram.com/03_sudarshan/?hl=en" target="_blank" aria-label="Instagram"> 
+            <!-- Instagram SVG -->
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M15 11.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M17.5 6.5h.01" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </a>
+
+          <a class="social-icon social-animated" href="https://www.linkedin.com/in/sudarshan-kundu-3948a6385" target="_blank" aria-label="LinkedIn">
+            <!-- LinkedIn SVG -->
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="2" width="20" height="20" rx="2" stroke="currentColor" stroke-width="1.2"/><path d="M8.5 11.5v5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M8.5 9.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.5 11.5v5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M12.5 11.5c1.6 0 2.5-1 3.5-1.8v5.3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+
+          <a class="social-icon social-animated" href="mailto:iam03sudarshan@gmail.com" aria-label="Email">
+            <!-- Mail SVG -->
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="4" width="20" height="16" rx="2" stroke="currentColor" stroke-width="1.2"/><path d="M4 7l8 5 8-5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+
+        <div style="margin-top:10px;color:var(--muted);font-size:13px">Built with ❤️ • Designed & curated by Sudarshan Kundu</div>
+      </footer>
+
+      <!-- Floating social bar -->
+      <div class="floating-social" aria-hidden="false">
+        <a href="https://www.instagram.com/03_sudarshan/?hl=en" target="_blank" aria-label="Instagram">📸</a>
+        <a href="https://www.linkedin.com/in/sudarshan-kundu-3948a6385" target="_blank" aria-label="LinkedIn">💼</a>
+        <a href="mailto:iam03sudarshan@gmail.com" aria-label="Email">✉️</a>
+      </div>
+    </main>
+  </div>
+
+  <script>
+  // Ensure DOM elements exist before using them
+  document.addEventListener('DOMContentLoaded', function () {
+    const hamb = document.getElementById('hambBtn');
+    const mnav = document.getElementById('mobileNav');
+
+    if (hamb && mnav) {
+      hamb.addEventListener('click', function () {
+        const expanded = hamb.getAttribute('aria-expanded') === 'true';
+        hamb.setAttribute('aria-expanded', String(!expanded));
+        mnav.style.display = expanded ? 'none' : 'block';
+        mnav.setAttribute('aria-hidden', String(expanded));
+      });
+
+      // Close mobile nav when clicking a link (guard in case there are no links)
+      const mlinks = mnav.querySelectorAll('a');
+      if (mlinks && mlinks.length) {
+        mlinks.forEach(function (a) {
+          a.addEventListener('click', function () {
+            mnav.style.display = 'none';
+            hamb.setAttribute('aria-expanded', 'false');
+            mnav.setAttribute('aria-hidden', 'true');
+          });
+        });
+      }
+    }
+
+    // Smooth scroll for internal anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        const href = a.getAttribute('href');
+        if (href && href.startsWith('#')) {
+          const el = document.getElementById(href.slice(1));
+          if (el) {
+            e.preventDefault();
+            el.scrollIntoView({ behavior: 'smooth' });
+          }
+        }
+      });
+    });
+  });
+</script>
+</body>
+</html>
